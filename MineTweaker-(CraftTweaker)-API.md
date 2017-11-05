@@ -8,6 +8,10 @@ _Note: We are strongly recommended to use [CraftTweaker mod](https://minecraft.c
 
 ### Quern tweaker
 
+Quern recipes can be added by addRecipe() method with two required and two optional arguments.
+First two args are input and output itemstacks, second two args are required quern tier (integer value) and boolean which determines is are required clay pot in recipe.
+
+
     import mods.minefantasy.Quern;
     Quern.addRecipe(<minecraft:sand>, <minecraft:glass>);
     Quern.addRecipe(<minecraft:planks>, <minecraft:log>, 0);
