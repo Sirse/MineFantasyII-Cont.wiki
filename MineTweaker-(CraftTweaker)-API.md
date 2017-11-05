@@ -8,7 +8,7 @@ _Note: We are strongly recommended to use [CraftTweaker mod](https://minecraft.c
 
 ### Quern tweaker
 
-import mods.minefantasy.Quern;
-Quern.addRecipe(<minecraft:sand>, <minecraft:glass>);
-Quern.addRecipe(<minecraft:planks>, <minecraft:log>, 0);
-Quern.addRecipe(<minecraft:sand>, <minecraft:cobblestone>, 0, false);
+    import mods.minefantasy.Quern;
+    Quern.addRecipe(<minecraft:sand>, <minecraft:glass>);
+    Quern.addRecipe(<minecraft:planks>, <minecraft:log>, 0);
+    Quern.addRecipe(<minecraft:sand>, <minecraft:cobblestone>, 0, false);
