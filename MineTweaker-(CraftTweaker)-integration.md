@@ -1,5 +1,3 @@
-# MineTweaker (CraftTweaker) integration
-
 Every MineFantasy station has a `mods.minefantasy.*` class. Scripts add, replace and remove recipes; `/mt reload`
 rebuilds them from the mod's own recipes, so a reload never leaves stale changes behind.
 
