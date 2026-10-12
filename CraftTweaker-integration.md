@@ -1,5 +1,3 @@
-# CraftTweaker
-
 Every station has a `mods.minefantasy.*` class. Scripts add, replace and remove recipes; `/mt reload` rebuilds
 everything from the mod's own recipes, so nothing stale is left behind. A bad line is refused with the reason in the
 log and changes nothing.
@@ -127,6 +125,16 @@ SpecialForging.set("ornate", <minecraft:iron_sword>, <minecraft:golden_sword>);
 // BlastFurnace.add(name, output, input)
 // Fuel.addCarbon(item, uses)
   `BlastFurnace.add(name, output, input)`, `Fuel.addCarbon(item, uses)`.
+- `Fuel.addBlastFuel(item, ticks)` makes an item burn that many ticks in the blast furnace heater;
+  `Fuel.removeBlastFuel(item)` takes one out, the mod's own included. Built in: coal dust 100, coal and charcoal 300,
+  coke 600, a block of coal 2700. The latest script line for an item wins, and a reload undoes them.
+- `Fuel.addFirepitFuel(item, ticks)` and `Fuel.removeFirepitFuel(item)` do the same for the firepit. Built in: a
+  stick 300, a plank or cut plank 200, a pane 600; material planks and panes burn longer or shorter by their wood.
+- `Fuel.addForgeFuel(item, units, temperature, lights?, refined?)` and `Fuel.removeForgeFuel(item)` change forge fuel.
+  Forge fuel is counted in units, not ticks: a forge burns 0.2 units a tick at the default fuel use, so a fourth of the
+  units is seconds of burning (coal is 900 units, nearly four minutes). The big furnace heater burns an eighth of the
+  units as ticks, and a cogwork suit takes only refined fuel. A fuel that lights sets an unlit forge burning when added.
+- A fuel in a container, as lava in a bucket, leaves the container in the blast furnace heater's fuel slot.
 
 ```zenscript
 import mods.minefantasy.Crucible;
@@ -153,6 +161,9 @@ Bloomery.add("iron_from_rails", MF.stack(<minefantasy2:custom_bar>, "iron"), <mi
 BigFurnace.add("glass_panes", <minecraft:glass_pane> * 4, <minecraft:sand>, 1);
 BlastFurnace.add("steel_from_block", MF.stack(<minefantasy2:custom_bar>, "steel") * 9, <minecraft:iron_block>);
 Fuel.addCarbon(<minecraft:blaze_powder>, 4);
+// Fuel.addBlastFuel(item, ticks)  Fuel.removeBlastFuel(item)
+Fuel.addBlastFuel(<minecraft:blaze_rod>, 1200);
+Fuel.removeBlastFuel(<minefantasy2:MF_Com_coalDust>);
 ```
 
 ## Cooking, quern, tanning
